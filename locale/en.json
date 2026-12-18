@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill manager",
+    "description": "Adds a Skills tab to the Plugins page for managing SKILL.md skills in ~/.dsh/skills. Import skills from a folder, ZIP, or .skill package and save them directly to ~/.dsh/skills; existing skills in that directory are listed too. Click any skill to open a detail dialog with the rendered SKILL.md content and Disable/Enable and Uninstall actions at the bottom right. The plus menu in the task input also has a Skill entry in its Add section, opening a searchable, A–Z sorted skill list with pin-to-top controls. Open Plugins → Skills to get started."
+  }
+}
