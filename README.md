@@ -2,7 +2,7 @@
 
 DeepSeek Harness 的 **技能管理插件**：在「插件」页面管理 `~/.dsh/skills` 中的 `SKILL.md` 技能，并在会话输入框左下角的 **+ → 技能 skill** 里搜索、置顶和引用技能。
 
-插件当前版本：`1.3.5`，支持 DSH `^0.3.0-rc.2`，已在 Windows 桌面版 DSH `0.3.0-rc.3` 上实测。
+插件当前版本：`1.3.6`，支持 DSH `^0.3.0-rc.2`，已在 Windows 桌面版 DSH `0.3.0-rc.3` 上实测。
 
 > **界面示意图说明**：以下五张界面效果图使用 GemDesign 按插件实装后的交互重绘，图中的工作区、会话、模型计数和技能名称均为虚构占位，不是本机真实截图，也不包含本机实际项目或技能名称。左上角使用用户提供的完整 `deepseek HARNESS` 标识。
 
@@ -46,6 +46,7 @@ DeepSeek Harness 的 **技能管理插件**：在「插件」页面管理 `~/.ds
 - **查看技能详情**：点击技能行可打开详情弹窗，查看 frontmatter 描述和渲染后的 `SKILL.md` 正文；不提供「运行技能」按钮。
 - **输入框技能选择器**：`+ → 技能 skill` 打开宽幅浮层，按名称即时搜索，默认 A–Z（中文按拼音）排序，可图钉置顶，置顶顺序保存在浏览器 localStorage。
 - **真实技能引用**：点击技能行会在输入框生成蓝色书本图标 + 技能名的 composer reference chip。提交时序列化为 `/技能名`，走 DSH 自带的 skill gesture，加载并执行对应技能，而不是纯视觉标签。
+- **统一技能图标**：使用 Ardot 设计的打开书本轮廓，左右页面各有三行短横线表示页面有内容。输入框加号菜单中的「技能 skill」为灰色版本；技能列表、引用标签、插件管理的已装技能列表与详情使用同一几何的蓝色版本。
 - **全窗口高斯模糊**：打开技能列表时，整个 DSH 程序窗口的背景应用 `backdrop-filter: blur(14px)`；列表在活动会话中居中于对话内容区域，在 DSH 首页居中于整个窗口。
 
 ## 安装
@@ -66,7 +67,7 @@ DeepSeek Harness 的 **技能管理插件**：在「插件」页面管理 `~/.ds
 
 ### 方式二：使用 Release 压缩包
 
-1. 打开 [Releases](https://github.com/zoey-fortune/dsh-skill-manager/releases/latest)，下载 `dsh-skill-manager-1.3.5.zip`。
+1. 打开 [Releases](https://github.com/zoey-fortune/dsh-skill-manager/releases/latest)，下载 `dsh-skill-manager-1.3.6.zip`。
 2. 解压压缩包。
 3. 在 DSH 打开 **插件 → 添加插件**，在 **包名或地址** 中填入解压后 **包含 `package.json` 的目录的绝对路径**（例如 `C:\Users\you\Downloads\dsh-skill-manager`）。
 4. 点击 **安装** 后启用插件。

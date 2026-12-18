@@ -17,9 +17,14 @@ window.__ModuleLoader__.load({
     const API_BASE = '/dsh-skill-manager/api'
     const CLIENT_MAX_BYTES = 32 * 1024 * 1024
     const CLIENT_MAX_FILES = 1000
-    const SKILL_MENU_ICON_PATH = 'M6 0h18v1H6zM35 0h17v1H35zM4 1h22v1H4zM32 1h22v1H32zM2 2h26v1H2zM30 2h26v1H30zM1 3h56v2H1zM0 5h7v1H0zM22 5h14v1H22zM51 5h7v1H51zM0 6h6v1H0zM24 6h10v1H24zM52 6h6v1H52zM0 7h5v29H0zM25 7h8v1H25zM53 7h5v14H53zM26 8h6v31H26zM41 26h18v4H41zM41 35h18v4H41zM0 36h6v1H0zM0 37h21v1H0zM1 38h24v1H1zM33 38h5v1H33zM1 39h37v1H1zM2 40h36v1H2zM4 41h34v1H4zM7 42h30v1H7zM24 43h10v1H24zM25 44h8v1H25zM41 44h12v4H41zM26 45h6v1H26zM27 46h4v1H27zM28 47h2v1H28z';
+    // Ardot "Icon / Skill Book / Blue": an open book with three short content
+    // lines on each page. The same 64 × 64 geometry is shared by the composer
+    // menu entry, picker rows, reference chips and skill-management surfaces.
+    const SKILL_BOOK_OUTLINE = 'M32 16.5C28.5 12.9 22.9 11.1 16.4 11.1H9.2C7.6 11.1 6.3 12.3 6.3 13.9V43.1C6.3 44.7 7.6 45.9 9.2 45.9H15C22 45.9 27.8 47.7 32 51.1C36.2 47.7 42 45.9 49 45.9H54.8C56.4 45.9 57.7 44.7 57.7 43.1V13.9C57.7 12.3 56.4 11.1 54.8 11.1H47.6C41.1 11.1 35.5 12.9 32 16.5Z'
+    const SKILL_BOOK_SPINE = 'M32 16.5V52.6'
+    const SKILL_BOOK_LINES = 'M14.8 25.1H25.8M14.8 32.5H23M14.8 39.9H20.4M38.2 25.1H49.2M38.2 32.5H46.8M38.2 39.9H44.2'
     const SKILL_CHIP_ICON_URL = `data:image/svg+xml,${encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 59 48"><path fill="black" d="${SKILL_MENU_ICON_PATH}"/></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><g stroke="black" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.2" d="${SKILL_BOOK_OUTLINE}"/><path stroke-width="3.2" d="${SKILL_BOOK_SPINE}"/><path stroke-width="2.45" d="${SKILL_BOOK_LINES}"/></g></svg>`,
     )}`
 
     const zh = {
@@ -378,6 +383,7 @@ window.__ModuleLoader__.load({
   border: .5px solid var(--dsw-alias-border-l3);
   border-radius: var(--dsw-radius-lg, 12px);
   background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
   transition: opacity 120ms ease;
 }
 .dsm-rowMain {
@@ -513,6 +519,7 @@ window.__ModuleLoader__.load({
   border: .5px solid var(--dsw-alias-border-l1);
   border-radius: var(--dsw-radius-xl, 14px);
   background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
 }
 .dsm-emptyTitle {
   margin: 0;
@@ -1150,8 +1157,8 @@ window.__ModuleLoader__.load({
   content: '';
   flex: none;
   align-self: center;
-  width: 19px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   background-color: currentColor;
   -webkit-mask: url("${SKILL_CHIP_ICON_URL}") center / contain no-repeat;
   mask: url("${SKILL_CHIP_ICON_URL}") center / contain no-repeat;
@@ -1637,11 +1644,22 @@ window.__ModuleLoader__.load({
       }, h('path', { d: 'M6 6l12 12M18 6L6 18' }))
     }
 
-    function SkillMenuIcon({ size = 14 }) {
+    function SkillBookIcon({ size = 24, style }) {
       return h('svg', {
-        width: size, height: size, viewBox: '0 0 59 48', fill: 'currentColor',
-        'aria-hidden': true, focusable: 'false',
-      }, h('path', { d: SKILL_MENU_ICON_PATH }))
+        width: size, height: size, viewBox: '0 0 64 64', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 3.2, strokeLinecap: 'round', strokeLinejoin: 'round',
+        style, 'aria-hidden': true, focusable: 'false',
+      },
+      h('path', { d: SKILL_BOOK_OUTLINE }),
+      h('path', { d: SKILL_BOOK_SPINE }),
+      h('path', { d: SKILL_BOOK_LINES, strokeWidth: 2.45 }))
+    }
+
+    function SkillMenuIcon({ size = 16 }) {
+      return h(SkillBookIcon, {
+        size,
+        style: { color: 'var(--dsw-alias-label-secondary, #667085)' },
+      })
     }
 
     function SearchIcon({ size = 18 }) {
@@ -1665,13 +1683,7 @@ window.__ModuleLoader__.load({
     }
 
     function BookIcon({ size = 22 }) {
-      return h('svg', {
-        width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round',
-        'aria-hidden': true, focusable: 'false',
-      },
-      h('path', { d: 'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z' }),
-      h('path', { d: 'M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z' }))
+      return h(SkillBookIcon, { size })
     }
 
     function TrashIcon({ size = 18 }) {
@@ -1703,17 +1715,7 @@ window.__ModuleLoader__.load({
     }
 
     function SkillGlyph({ size = 28 }) {
-      const gradientId = `dsm-skill-gradient-${useId().replace(/:/g, '')}`
-      return h('svg', {
-        width: size, height: size, viewBox: '0 0 28 28', 'aria-hidden': true, focusable: 'false',
-      },
-      h('defs', null,
-        h('linearGradient', { id: gradientId, x1: 3, y1: 2, x2: 25, y2: 27, gradientUnits: 'userSpaceOnUse' },
-          h('stop', { stopColor: '#4F8DFF' }),
-          h('stop', { offset: 1, stopColor: '#7B5CF5' }))),
-      h('rect', { x: 2, y: 2, width: 24, height: 24, rx: 7, fill: `url(#${gradientId})` }),
-      h('path', { d: 'M13.9 6.4l1.55 4.25 4.15 1.5-4.15 1.5-1.55 4.25-1.55-4.25-4.15-1.5 4.15-1.5L13.9 6.4z', fill: '#fff' }),
-      h('path', { d: 'M8.2 20.4c2.3-1 4.6-1 6.9 0 1.5.65 3 .68 4.5.12', fill: 'none', stroke: '#fff', strokeOpacity: .85, strokeWidth: 1.4, strokeLinecap: 'round' }))
+      return h(SkillBookIcon, { size })
     }
 
     function Switch({ checked, disabled, busy = false, label, title, onChange }) {
